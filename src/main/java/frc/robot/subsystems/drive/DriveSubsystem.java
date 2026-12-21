@@ -159,20 +159,28 @@ public class DriveSubsystem extends StateMachine implements AutoCloseable {
 
       @Override
       public void execute() {
+        double vx= -s_strafeRequest.getAsDouble();
+        double vy= -s_driveRequest.getAsDouble();
+        double va= -s_rotateRequest.getAsDouble();
+
+        Pose2d robotPose = s_drivetrain.getState().Pose;
+
+        double robotX= robotPose.getX();
+        double robotY= robotPose.getY();
+        
+        /* YOUR CODE GOES HERE MANIPULATING VX, VY, VA */
+
         s_drivetrain.setControl(
           s_drive
-            .withVelocityX(
-              Constants.Drive.MAX_SPEED
-                .times(-s_strafeRequest.getAsDouble())
-                .times(Constants.Drive.FAST_SPEED_SCALAR))
-            .withVelocityY(
-              Constants.Drive.MAX_SPEED
-                .times(-s_driveRequest.getAsDouble())
-                .times(Constants.Drive.FAST_SPEED_SCALAR))
-            .withRotationalRate(
-              Constants.Drive.MAX_ANGULAR_RATE
-                .times(-s_rotateRequest.getAsDouble())
-                .times(Constants.Drive.ROTATION_SPEED_SCALAR)));
+            .withVelocityX( Constants.Drive.MAX_SPEED
+                             .times(vx)
+                             .times(Constants.Drive.FAST_SPEED_SCALAR) )
+            .withVelocityY( Constants.Drive.MAX_SPEED
+                              .times(vy)
+                              .times(Constants.Drive.FAST_SPEED_SCALAR) )
+            .withRotationalRate( Constants.Drive.MAX_ANGULAR_RATE
+                                  .times(va)
+                                  .times(Constants.Drive.ROTATION_SPEED_SCALAR ) ) );
       }
 
       @Override
